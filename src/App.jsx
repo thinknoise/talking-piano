@@ -7,6 +7,8 @@ import MIDIGenerator from "./components/MIDIGenerator";
 import MIDIPlayer from "./components/MIDIPlayer";
 import MicrophoneInput from "./components/MicrophoneInput";
 import WaveformVisualizer from "./components/WaveformVisualizer";
+import MobileIntro from "./components/MobileIntro";
+import { isMobileOrTablet } from "./utils/deviceDetection";
 import "./App.css";
 
 // Helper function for pitch detection
@@ -26,7 +28,19 @@ function App() {
   const [audioSource, setAudioSource] = useState(null); // "microphone" or "file"
   const [activeTab, setActiveTab] = useState("microphone"); // Current active tab
   const [isDetecting, setIsDetecting] = useState(false);
+  const [showMobileIntro, setShowMobileIntro] = useState(false);
   const isAutoDetectingRef = useRef(false);
+
+  // Check if on mobile/tablet on mount
+  useEffect(() => {
+    if (isMobileOrTablet()) {
+      setShowMobileIntro(true);
+    }
+  }, []);
+
+  const handleMobileIntroBegin = () => {
+    setShowMobileIntro(false);
+  };
 
   const handleAudioLoaded = (buffer) => {
     setActiveAudioBuffer(buffer);
@@ -226,6 +240,7 @@ function App() {
 
   return (
     <div className="app-container">
+      {showMobileIntro && <MobileIntro onBegin={handleMobileIntroBegin} />}
       <h1 className="app-title">
         <span className="title-container">
           <span className="title-text title-primary">🗣🎹 Talking Piano</span>

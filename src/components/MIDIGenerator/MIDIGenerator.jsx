@@ -159,8 +159,7 @@ export default function MIDIGenerator({ pitchData }) {
       className="midi-download-button"
       title={isGenerating ? "Generating..." : "Download MIDI file"}
     >
-      {" "}
-      💾{" "}
+      💾
     </button>
   );
 }
