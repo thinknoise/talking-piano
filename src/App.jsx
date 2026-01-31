@@ -28,15 +28,8 @@ function App() {
   const [audioSource, setAudioSource] = useState(null); // "microphone" or "file"
   const [activeTab, setActiveTab] = useState("microphone"); // Current active tab
   const [isDetecting, setIsDetecting] = useState(false);
-  const [showMobileIntro, setShowMobileIntro] = useState(false);
+  const [showMobileIntro, setShowMobileIntro] = useState(() => isMobileOrTablet());
   const isAutoDetectingRef = useRef(false);
-
-  // Check if on mobile/tablet on mount
-  useEffect(() => {
-    if (isMobileOrTablet()) {
-      setShowMobileIntro(true);
-    }
-  }, []);
 
   const handleMobileIntroBegin = () => {
     setShowMobileIntro(false);
